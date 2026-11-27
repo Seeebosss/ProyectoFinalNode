@@ -1,0 +1,19 @@
+{
+  "name": "proyecto-node",
+  "version": "1.0.0",
+  "description": "Proyecto final del taller de node",
+  "keywords": [
+    "proyecto",
+    "final"
+  ],
+  "license": "ISC",
+  "author": "Efrén Sebastián Salmerón Pacheco",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
