@@ -10,15 +10,14 @@ const empleados = require('./routes/empleados');
 //Middleware
 const auth = require('./middleware/auth');
 const notFound = require('./middleware/notfound');
-const index = require('./middleware/bienvenida');
+const cors = require('./middleware/cors');
 
 
+app.use(cors);
 
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
-app.get("/", index);
 
 app.use("/admin", admin);
 app.use(auth);
