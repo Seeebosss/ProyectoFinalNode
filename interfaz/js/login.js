@@ -8,8 +8,6 @@ function login() {
     var mail = document.getElementById('input-mail').value;
     var pass = document.getElementById('input-password').value;
 
-    console.log(mail, pass);
-
     axios({
         method: 'post',
         url: 'http://localhost:3000/admin/login',
@@ -18,7 +16,13 @@ function login() {
             password: pass
         }
     }).then(function(res) {
-        console.log(res);
+        if (res.data.code === 200) {
+            localStorage.setItem("token", res.data.message);
+            window.location.href = "acciones.html";
+        }
+        else {
+            alert("Usuario y/o contraseña incorrectos");
+        }
     }).catch(function(err) {
         console.log(err);
     });

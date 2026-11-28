@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empleados</title>
+    <link rel="stylesheet" href="https://bootstrapcdn.com">
+    <script src="https://unpkg.com"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="./js/acciones.js"></script>
+</head>
+
+<body>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Acciones para ejecutar hacia los empleados</h1>            
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header" id="titulo-formulario">Agregar Empleado</div>
+            <div class="card-body">
+                <input type="hidden" id="input-id">
+                <div class="form-row">
+                    <div class="form-group col-md-4">
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" id="input-nombre" placeholder="Nombre">
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label>Apellido</label>
+                        <input type="text" class="form-control" id="input-apellido" placeholder="Apellido">
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label>Teléfono</label>
+                        <input type="text" class="form-control" id="input-telefono" placeholder="Teléfono">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label>Correo electrónico</label>
+                        <input type="email" class="form-control" id="input-correo" placeholder="correo@ejemplo.com">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label>Dirección</label>
+                        <input type="text" class="form-control" id="input-direccion" placeholder="Dirección">
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="btn-guardar" onclick="guardarEmpleado()">Guardar Empleado</button>            
+            </div>
+        </div>
+
+        <div class="input-group mb-3">
+            <input type="text" class="form-control" id="input-buscar" placeholder="Buscar empleado por nombre...">
+            <div class="input-group-append">
+                <button class="btn btn-info" onclick="buscarEmpleado()">Buscar</button>                
+            </div>
+        </div>
+
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Dirección</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-empleados"></tbody>
+        </table>
+    </div>
+</body>
+
+</html>
